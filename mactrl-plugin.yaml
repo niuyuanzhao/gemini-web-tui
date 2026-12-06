@@ -1,0 +1,35 @@
+# MaCtrl declarative plugin manifest for gemini-web-tui (schema_version: 1).
+# Load under `plugins:` in your MaCtrl profile to auto-merge requires, phases, commands, and inventory.
+schema_version: 1
+name: gemini-tui
+package: gemini_tui.gemini_tui
+description: Terminal client for the Gemini web app synced with web history using
+  browser cookies.
+cli:
+  binary: gemini-tui
+  module: gemini_tui.gemini_tui
+  commands:
+  - name: gemini-tui
+    entrypoint: gemini_tui.gemini_tui:cli_main
+    usage: gemini-tui [--wrapper-manifest]
+phases: []
+commands:
+  gemini-tui:
+    argv:
+    - gemini-tui
+    when_installed: gemini-tui
+    description: Terminal client for the Gemini web app
+requires:
+  python:
+  - gemini-web-tui>=0.1.0
+  - gemini-webapi[browser]>=2.1.1
+  - textual
+  python_overrides:
+  - pydantic>=2.13,<3
+  - orjson>=3.12,<4
+  python_checks:
+  - from gemini_webapi.constants import AccountStatus
+  - import browser_cookie3
+  - import textual
+  - from textual.widgets._markdown import MarkdownTable, MarkdownTableContent
+
