@@ -12,8 +12,13 @@ Install into the rolling `uv` Python environment (Layer 2):
 mactrl plugin add github:niuyuanzhao/gemini-web-tui@main
 mactrl sync
 
-# Standalone install directly from GitHub via uv:
-uv pip install "git+https://github.com/niuyuanzhao/gemini-web-tui.git@main"
+# Standalone install directly from GitHub via uv (sibling MaCtrl packages are not on PyPI,
+# so they are installed alongside from GitHub):
+# This package needs dependency overrides (MaCtrl applies them automatically):
+printf '%s\n' 'pydantic>=2.13,<3' 'orjson>=3.12,<4' > overrides.txt
+uv pip install --overrides overrides.txt \
+    "mactrl-core @ git+https://github.com/niuyuanzhao/mactrl-core.git@main" \
+    "git+https://github.com/niuyuanzhao/gemini-web-tui.git@main"
 ```
 
 Install the macOS bootstrapper & TCC anchor (Layer 1) via Homebrew:
